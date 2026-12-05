@@ -38,7 +38,7 @@ function extractVideoMetadataAndThumb(videoUrl: string): Promise<{ durationSec: 
         ? Math.round(video.duration * 10) / 10
         : 6;
       const res = (video.videoWidth && video.videoHeight) ? `${video.videoWidth}x${video.videoHeight}` : undefined;
-      video.currentTime = Math.min(0.5, dur / 2);
+      video.currentTime = Math.min(0.5, dur / 2)`;
 
       video.onseeked = () => {
         try {
