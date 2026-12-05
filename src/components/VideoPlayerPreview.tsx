@@ -863,77 +863,110 @@ onClick={(e) => {
 e.stopPropagation();
 onEditTextClip(currentlyEditingClip);
 }}
-className="absolute -top-6 right-0 bg-yellow-400 hover:bg-yellow-300 text-slate-900 font-semibold text-[10px] px-2 py-0.5 rounded shadow flex items-center gap-1 cursor-pointer pointer-events-auto z-40 transition-colors"
->
+                  className="absolute -top-6 right-0 bg-yellow-400 hover:bg-yellow-300 text-slate-900 font-semibold text-[10px] px-2 py-0.5 rounded shadow flex items-center gap-1 cursor-pointer pointer-events-auto z-40 transition-colors"
+                >
+                  <Type className="w-3 h-3" />
+                  <span>{currentlyEditingClip.textConfig?.mode === 'scrolling' ? 'Параметры титров' : 'Параметры'}</span>
+                </button>
+              )}
 
-{currentlyEditingClip.textConfig?.mode === 'scrolling' ? 'Параметры титров' : 'Параметры'}
+              <div
+                onMouseDown={(e) => startDrag('move', e)}
+                className="absolute inset-2 cursor-move flex items-center justify-center group/center"
+                title="Потянуть в любое место экрана"
+              >
+                <span className="opacity-0 group-hover/center:opacity-100 text-yellow-300 font-light text-lg transition-opacity pointer-events-none drop-shadow-sm select-none">
+                  +
+                </span>
+              </div>
 
-)}
-<div
-onMouseDown={(e) => startDrag('move', e)}
-className="absolute inset-2 cursor-move flex items-center justify-center group/center"
-title="Потянуть в любое место экрана"
->
+              <div onMouseDown={(e) => startDrag('n', e)} className="absolute -top-1.5 left-2 right-2 h-3 cursor-ns-resize flex items-center justify-center group/n z-10">
+                <div className="opacity-0 group-hover/n:opacity-100 text-yellow-300 font-bold text-xs select-none pointer-events-none drop-shadow-md">↕</div>
+              </div>
+              <div onMouseDown={(e) => startDrag('s', e)} className="absolute -bottom-1.5 left-2 right-2 h-3 cursor-ns-resize flex items-center justify-center group/s z-10">
+                <div className="opacity-0 group-hover/s:opacity-100 text-yellow-300 font-bold text-xs select-none pointer-events-none drop-shadow-md">↕</div>
+              </div>
+              <div onMouseDown={(e) => startDrag('w', e)} className="absolute -left-1.5 top-2 bottom-2 w-3 cursor-ew-resize flex items-center justify-center group/w z-10">
+                <div className="opacity-0 group-hover/w:opacity-100 text-yellow-300 font-bold text-xs select-none pointer-events-none drop-shadow-md">↔</div>
+              </div>
+              <div onMouseDown={(e) => startDrag('e', e)} className="absolute -right-1.5 top-2 bottom-2 w-3 cursor-ew-resize flex items-center justify-center group/e z-10">
+                <div className="opacity-0 group-hover/e:opacity-100 text-yellow-300 font-bold text-xs select-none pointer-events-none drop-shadow-md">↔</div>
+              </div>
+              <div onMouseDown={(e) => startDrag('nw', e)} className="absolute -top-1.5 -left-1.5 w-3.5 h-3.5 cursor-nwse-resize flex items-center justify-center group/nw z-20">
+                <div className="opacity-0 group-hover/nw:opacity-100 text-yellow-300 font-bold text-[10px] select-none pointer-events-none drop-shadow-md">↖</div>
+              </div>
+              <div onMouseDown={(e) => startDrag('ne', e)} className="absolute -top-1.5 -right-1.5 w-3.5 h-3.5 cursor-nesw-resize flex items-center justify-center group/ne z-20">
+                <div className="opacity-0 group-hover/ne:opacity-100 text-yellow-300 font-bold text-[10px] select-none pointer-events-none drop-shadow-md">↗</div>
+              </div>
+              <div onMouseDown={(e) => startDrag('se', e)} className="absolute -bottom-1.5 -right-1.5 w-3.5 h-3.5 cursor-nwse-resize flex items-center justify-center group/se z-20">
+                <div className="opacity-0 group-hover/se:opacity-100 text-yellow-300 font-bold text-[10px] select-none pointer-events-none drop-shadow-md">↘</div>
+              </div>
+              <div onMouseDown={(e) => startDrag('sw', e)} className="absolute -bottom-1.5 -left-1.5 w-3.5 h-3.5 cursor-nesw-resize flex items-center justify-center group/sw z-20">
+                <div className="opacity-0 group-hover/sw:opacity-100 text-yellow-300 font-bold text-[10px] select-none pointer-events-none drop-shadow-md">↙</div>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
 
-+
+      <div className="px-2 pt-0.5 bg-[#1c1f26] border-t border-[#2a2e3a]">
+        <input
+          type="range"
+          min={0}
+          max={Math.max(1, totalDurationSec)}
+          step={0.1}
+          value={currentTimeSec}
+          onChange={(e) => onSeek(parseFloat(e.target.value))}
+          className="w-full h-1 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-indigo-500"
+        />
+      </div>
 
-<div onMouseDown={(e) => startDrag('n', e)} className="absolute -top-1.5 left-2 right-2 h-3 cursor-ns-resize flex items-center justify-center group/n z-10">
-↕
+      <div className="flex items-center justify-between px-2.5 py-1 bg-gradient-to-b from-[#242832] to-[#1c1f27] border-t border-[#313642] text-xs">
+        <div className="flex items-center gap-1">
+          <button onClick={() => onSeek(Math.max(0, currentTimeSec - 1))} className="p-1 hover:bg-slate-700 rounded text-slate-300 hover:text-white cursor-pointer" title="Кадр назад (-1 сек)">
+            <SkipBack className="w-3.5 h-3.5 fill-slate-400" />
+          </button>
 
-<div onMouseDown={(e) => startDrag('s', e)} className="absolute -bottom-1.5 left-2 right-2 h-3 cursor-ns-resize flex items-center justify-center group/s z-10">
-↕
+          <button
+            onClick={onTogglePlayPause}
+            className={
+              'px-2.5 py-1 rounded flex items-center justify-center cursor-pointer shadow-xs transition-colors ' +
+              (isPlaying ? 'bg-amber-600 hover:bg-amber-500 text-white' : 'bg-emerald-600 hover:bg-emerald-500 text-white')
+            }
+            title={isPlaying ? 'Пауза (Space)' : 'Воспроизведение (Space)'}
+          >
+            {isPlaying ? <Pause className="w-3.5 h-3.5 fill-white" /> : <Play className="w-3.5 h-3.5 fill-white translate-x-0.5" />}
+          </button>
 
-<div onMouseDown={(e) => startDrag('w', e)} className="absolute -left-1.5 top-2 bottom-2 w-3 cursor-ew-resize flex items-center justify-center group/w z-10">
-↔
+          <button onClick={onStop} className="p-1 hover:bg-slate-700 rounded text-slate-300 hover:text-white cursor-pointer" title="Остановить">
+            <Square className="w-3.5 h-3.5 fill-slate-400" />
+          </button>
 
-<div onMouseDown={(e) => startDrag('e', e)} className="absolute -right-1.5 top-2 bottom-2 w-3 cursor-ew-resize flex items-center justify-center group/e z-10">
-↔
+          <button onClick={() => onSeek(Math.min(totalDurationSec, currentTimeSec + 1))} className="p-1 hover:bg-slate-700 rounded text-slate-300 hover:text-white cursor-pointer" title="Кадр вперед (+1 сек)">
+            <SkipForward className="w-3.5 h-3.5 fill-slate-400" />
+          </button>
+        </div>
 
-<div onMouseDown={(e) => startDrag('nw', e)} className="absolute -top-1.5 -left-1.5 w-3.5 h-3.5 cursor-nwse-resize flex items-center justify-center group/nw z-20">
-↖
+        <div className="flex items-center gap-1 px-1.5 border-l border-r border-slate-700/60">
+          <button
+            onClick={() => setSplitMode(prev => prev === 'vertical' ? 'none' : 'vertical')}
+            className={
+              'flex items-center gap-1 px-1.5 py-0.5 rounded text-[9.5px] cursor-pointer transition-colors ' +
+              (splitMode === 'vertical' ? 'bg-indigo-600 text-white font-bold shadow-xs' : 'bg-slate-800 hover:bg-slate-700 text-slate-300')
+            }
+          >
+            <Columns className="w-3 h-3 text-indigo-400" />
+            <span>Вертикально</span>
+          </button>
 
-<div onMouseDown={(e) => startDrag('ne', e)} className="absolute -top-1.5 -right-1.5 w-3.5 h-3.5 cursor-nesw-resize flex items-center justify-center group/ne z-20">
-↗
+          <button
+            onClick={() => setSplitMode(prev => prev === 'horizontal' ? 'none' : 'horizontal')}
+            className={
+              'flex items-center gap-1 px-1.5 py-0.5 rounded text-[9.5px] cursor-pointer transition-colors ' +
+              (splitMode === 'horizontal' ? 'bg-indigo-600 text-white font-bold shadow-xs' : 'bg-slate-800 hover:bg-slate-700 text-slate-300')
+            }
+          >
 
-<div onMouseDown={(e) => startDrag('se', e)} className="absolute -bottom-1.5 -right-1.5 w-3.5 h-3.5 cursor-nwse-resize flex items-center justify-center group/se z-20">
-↘
-
-<div onMouseDown={(e) => startDrag('sw', e)} className="absolute -bottom-1.5 -left-1.5 w-3.5 h-3.5 cursor-nesw-resize flex items-center justify-center group/sw z-20">
-↙
-
-
-)}
-
-<input
-type="range"
-min={0}
-max={Math.max(1, totalDurationSec)}
-step={0.1}
-value={currentTimeSec}
-onChange={(e) => onSeek(parseFloat(e.target.value))}
-className="w-full h-1 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-indigo-500"
-/>
-<button onClick={() => onSeek(Math.max(0, currentTimeSec - 1))} className="p-1 hover:bg-slate-700 rounded text-slate-300 hover:text-white cursor-pointer" title="Кадр назад (-1 сек)">
-
-<button
-onClick={onTogglePlayPause}
-className={`px-2.5 py-1 rounded flex items-center justify-center cursor-pointer shadow-xs transition-colors ${ isPlaying ? 'bg-amber-600 hover:bg-amber-500 text-white' : 'bg-emerald-600 hover:bg-emerald-500 text-white' }`}
-title={isPlaying ? 'Пауза (Space)' : 'Воспроизведение (Space)'}
->
-{isPlaying ?  : }
-<button onClick={() => onSeek(Math.min(totalDurationSec, currentTimeSec + 1))} className="p-1 hover:bg-slate-700 rounded text-slate-300 hover:text-white cursor-pointer" title="Кадр вперед (+1 сек)">
-
-
-<button
-onClick={() => setSplitMode(prev => prev === 'vertical' ? 'none' : 'vertical')}
-className={flex items-center gap-1 px-1.5 py-0.5 rounded text-[9.5px] cursor-pointer transition-colors ${ splitMode === 'vertical' ? 'bg-indigo-600 text-white font-bold shadow-xs' : 'bg-slate-800 hover:bg-slate-700 text-slate-300' }}
->
-
-Вертикально
-<button
-onClick={() => setSplitMode(prev => prev === 'horizontal' ? 'none' : 'horizontal')}
-className={`flex items-center gap-1 px-1.5 py-0.5 rounded text-[9.5px] cursor-pointer transition-colors ${ splitMode === 'horizontal' ? 'bg-indigo-600 text-white font-bold shadow-xs' : 'bg-slate-800 hover:bg-slate-700 text-slate-300' }`}
->
 
             <Rows className="w-3 h-3 text-indigo-400" />
             <span>Горизонтально</span>
