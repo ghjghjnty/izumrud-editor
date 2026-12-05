@@ -586,7 +586,7 @@ ctx.restore();
 ctx.font = '10px monospace';
 ctx.fillStyle = 'rgba(255, 255, 255, 0.4)';
 ctx.textAlign = 'right';
-ctx.fillText(`${resolution.label} • Изумруд Engine, width - 12, height - 12)`;
+ctx.fillText(`${resolution.label} • Изумруд Engine`, width - 12, height - 12);
 }, [clips, currentTimeSec, backdropClip, activeTrackClips, imageSizes, getEffectiveTransform, resolution, effectiveSelectedClipId, isPlaying, isTextEditing, editingTextClip, getTextBounds, propSelectedClipId, selectedClipId, splitMode]);
 const getRenderedOutline = (clip: TimelineClip | null, trackIndex: number) => {
 if (!clip) return null;
