@@ -261,18 +261,25 @@ document.body.removeChild(redStrip);
 }, 0);
 }}
 onClick={() => setSelectedTransitionId(tr.id)}
-className={flex items-center justify-between p-1.5 rounded border transition-all cursor-grab active:cursor-grabbing select-none ${ isSelected ? 'bg-[#d8eafc] border-[#3399ff] ring-1 ring-[#3399ff]' : 'bg-[#fafbfe] hover:bg-[#eef4fc] border-[#d8dee8]' }}
->
-
-<div className={w-3.5 h-3.5 rounded-xs bg-gradient-to-r ${tr.previewGradient} shrink-0 shadow-xs flex items-center justify-center text-white text-[8px] font-bold}>
-⧖
-
-
-{tr.name}
-
-
-
-{tr.durationSec}s
+                  className={
+                    'flex items-center justify-between p-1.5 rounded border transition-all cursor-grab active:cursor-grabbing select-none ' +
+                    (isSelected
+                      ? 'bg-[#d8eafc] border-[#3399ff] ring-1 ring-[#3399ff]'
+                      : 'bg-[#fafbfe] hover:bg-[#eef4fc] border-[#d8dee8]')
+                  }
+                >
+                  <div className="flex items-center gap-1.5 min-w-0">
+                    <div className={'w-3.5 h-3.5 rounded-xs bg-gradient-to-r ' + tr.previewGradient + ' shrink-0 shadow-xs flex items-center justify-center text-white text-[8px] font-bold'}>
+                      ⧖
+                    </div>
+                    <span className="font-semibold text-slate-800 text-[10.5px] truncate">
+                      {tr.name}
+                    </span>
+                  </div>
+                  <span className="text-[9px] text-slate-500 font-mono shrink-0 ml-1">
+                    {tr.durationSec}s
+                  </span>
+                </div>
 
 
 );
