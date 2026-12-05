@@ -297,17 +297,19 @@ className="mt-2 w-full py-1 bg-[#edf2f8] hover:bg-indigo-600 hover:text-white bo
             )}
           </div>
         ) : activeTab === 'effects' ? (
-
-
-
-Эффекты
-Цветокоррекция, фильтры и титры
-) : activeTab === 'more' ? (
-
-
-Дополнительно
-Звуковые эффекты, микрофон и титры
-) : activeTab === 'audio' ? (
+          <div className="p-3 text-center text-slate-500">
+            <Wand2 className="w-6 h-6 mx-auto text-indigo-500 mb-1 opacity-80" />
+            <div className="font-semibold text-slate-700 text-xs">Эффекты</div>
+            <p className="text-[10px] text-slate-500 mt-0.5">Цветокоррекция, фильтры и титры</p>
+          </div>
+        ) : activeTab === 'more' ? (
+          <div className="p-3 text-center text-slate-500">
+            <Layers className="w-6 h-6 mx-auto text-indigo-500 mb-1 opacity-80" />
+            <div className="font-semibold text-slate-700 text-xs">Дополнительно</div>
+            <p className="text-[10px] text-slate-500 mt-0.5">Звуковые эффекты, микрофон и титры</p>
+          </div>
+        ) : activeTab === 'audio' ? (
+          <div className="flex flex-col gap-1">
 
 {filteredItems.map(item => {
 const isSelected = selectedId === item.id;
