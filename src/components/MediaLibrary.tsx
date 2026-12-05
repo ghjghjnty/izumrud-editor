@@ -421,7 +421,7 @@ onDoubleClick={() => onAddToTimeline(item)}
                       {item.durationSec.toFixed(1)}s
                     </span>
                   </div>
-                
+                </div>
               );
             })}
           </div>
@@ -433,5 +433,6 @@ onDoubleClick={() => onAddToTimeline(item)}
         <span className="text-indigo-600 font-medium">Перетащите ↷</span>
       </div>
     </div>
+  </div>
   );
 };
