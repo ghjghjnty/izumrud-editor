@@ -818,7 +818,10 @@ setIsFrameDismissed(true);
 setSelectedClipId(null);
 setIsBackdropSelected(false);
 };
-return (
+  return (
+    <div className="flex flex-col h-full bg-[#181b20] select-none overflow-hidden">
+      <div className="flex-1 flex items-center justify-center p-2 bg-[#121418] overflow-hidden relative min-h-0">
+
 
 
 <div
