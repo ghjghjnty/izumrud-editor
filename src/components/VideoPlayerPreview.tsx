@@ -911,7 +911,7 @@ onEditTextClip(currentlyEditingClip);
             </div>
           )}
         </div>
-      </div>
+      
 
       <div className="px-2 pt-0.5 bg-[#1c1f26] border-t border-[#2a2e3a]">
         <input
