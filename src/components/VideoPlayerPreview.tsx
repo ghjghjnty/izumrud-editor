@@ -917,7 +917,7 @@ className="w-full h-1 bg-slate-700 rounded-lg appearance-none cursor-pointer acc
 
 <button
 onClick={onTogglePlayPause}
-className={px-2.5 py-1 rounded flex items-center justify-center cursor-pointer shadow-xs transition-colors ${ isPlaying ? 'bg-amber-600 hover:bg-amber-500 text-white' : 'bg-emerald-600 hover:bg-emerald-500 text-white' }}
+className={`px-2.5 py-1 rounded flex items-center justify-center cursor-pointer shadow-xs transition-colors ${ isPlaying ? 'bg-amber-600 hover:bg-amber-500 text-white' : 'bg-emerald-600 hover:bg-emerald-500 text-white' }`}
 title={isPlaying ? 'Пауза (Space)' : 'Воспроизведение (Space)'}
 >
 {isPlaying ?  : }
@@ -932,7 +932,7 @@ className={flex items-center gap-1 px-1.5 py-0.5 rounded text-[9.5px] cursor-poi
 Вертикально
 <button
 onClick={() => setSplitMode(prev => prev === 'horizontal' ? 'none' : 'horizontal')}
-className={flex items-center gap-1 px-1.5 py-0.5 rounded text-[9.5px] cursor-pointer transition-colors ${ splitMode === 'horizontal' ? 'bg-indigo-600 text-white font-bold shadow-xs' : 'bg-slate-800 hover:bg-slate-700 text-slate-300' }}
+className={`flex items-center gap-1 px-1.5 py-0.5 rounded text-[9.5px] cursor-pointer transition-colors ${ splitMode === 'horizontal' ? 'bg-indigo-600 text-white font-bold shadow-xs' : 'bg-slate-800 hover:bg-slate-700 text-slate-300' }`}
 >
 
 Горизонтально
