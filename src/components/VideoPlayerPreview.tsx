@@ -466,7 +466,7 @@ startY = ty - totalTextHeight / 2;
 const scrollDistance = (timeIn * speed * (fontSize * 0.8));
 startY = height - scrollDistance;
 }
-ctx.font = ${cfg.isItalic ? 'italic ' : ''}${cfg.isBold ? 'bold ' : ''}${fontSize}px ${cfg.fontFamily || 'Arial'};
+ctx.font = `${cfg.isItalic ? 'italic ' : ''}${cfg.isBold ? 'bold ' : ''}${fontSize}px ${cfg.fontFamily || 'Arial'}`;
 ctx.textBaseline = 'middle';
 const marginX = width * ((cfg.marginsPercent || 5) / 100);
 let textX = marginX;
