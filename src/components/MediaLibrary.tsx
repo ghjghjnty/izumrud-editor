@@ -294,7 +294,7 @@ className="mt-2 w-full py-1 bg-[#edf2f8] hover:bg-indigo-600 hover:text-white bo
 >
 Применить выделенный ко всем клипам
 
-)}
+)
 
 ) : activeTab === 'effects' ? (
 
