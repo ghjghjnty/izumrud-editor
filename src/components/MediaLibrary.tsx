@@ -379,7 +379,7 @@ onDoubleClick={() => onAddToTimeline(item)}
                       />
                     ) : (
                       <Video className="w-5 h-5 text-slate-400" />
-                    )`}
+                    )}
 
                     <div className="absolute top-0.5 left-0.5 bg-black/60 text-white p-0.5 rounded text-[8px] flex items-center">
                       {item.type === 'image' && <ImageIcon className="w-2 h-2 text-amber-400" />}
