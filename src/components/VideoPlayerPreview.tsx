@@ -841,10 +841,10 @@ className="w-full h-full object-contain block bg-black"
 {!isFrameDismissed && currentlyEditingClip && activeOutline && (
 <div
 style={{
-left: ${activeOutline.left}%,
-top: ${activeOutline.top}%,
-width: ${activeOutline.width}%,
-height: ${activeOutline.height}%
+left: `${activeOutline.left}%,
+top: `${activeOutline.top}%,
+width: `${activeOutline.width}%,
+height: `${activeOutline.height}%
 }}
 onClick={(e) => e.stopPropagation()}
 onDoubleClick={(e) => {
