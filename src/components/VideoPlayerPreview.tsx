@@ -825,7 +825,8 @@ return (
 ref={screenContainerRef}
 onClick={handleScreenClick}
 onDoubleClick={handleScreenDoubleClick}
-className={relative max-h-full shadow-2xl border border-slate-800 rounded overflow-hidden cursor-pointer transition-all duration-300 flex items-center justify-center ${ resolution.id === '720x1280' ? 'aspect-[9/16] h-full max-h-full w-auto' : resolution.id === '1080x720' ? 'aspect-[3/2] max-h-full max-w-full' : 'aspect-video max-h-full max-w-full' }}
+className="relative max-h-full shadow-2xl border border-slate-800 rounded overflow-hidden cursor-pointer transition-all"
+
 style={{
 aspectRatio: resolution.ratioCss || (resolution.isVertical ? '9/16' : '16/9')
 }}
