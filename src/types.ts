@@ -126,7 +126,8 @@ export interface ProjectSettings {
   fps: number;
 }
 
-export type VideoResolutionId = '1920x1080' | '1280x720' | '1080x720' | '720x1280';
+export type VideoResolutionId = '1920x1080' | '1280x720' | '1080x720' | '720x1280' | '800x480';
+
 
 export interface VideoResolutionConfig {
   id: VideoResolutionId;
@@ -134,7 +135,8 @@ export interface VideoResolutionConfig {
   description: string;
   width: number;
   height: number;
-  aspectRatio: '16:9' | '3:2' | '9:16';
+  aspectRatio: '16:9' | '3:2' | '9:16' | '5:3';
+
   ratioCss: string; // '16/9', '3/2', '9/16'
   technicalPromptKeywords: string;
   isVertical: boolean;
@@ -142,6 +144,19 @@ export interface VideoResolutionConfig {
 }
 
 export const AVAILABLE_RESOLUTIONS: VideoResolutionConfig[] = [
+    {
+    id: '800x480',
+    label: '800x480 5:3 (ЭКРАН / АВТО / AVI)',
+    description: '800x480 5:3 (Автомагнитолы, дисплеи, формат AVI)',
+    width: 800,
+    height: 480,
+    aspectRatio: '5:3',
+    ratioCss: '5/3',
+    technicalPromptKeywords: '800x480, wvga, wide screen, crisp display, avi format',
+    isVertical: false,
+    fps: 25
+  },
+
   {
     id: '1920x1080',
     label: '1920х1080 16:9',
