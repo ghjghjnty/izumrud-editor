@@ -259,7 +259,7 @@ const formatTimecode = (sec: number) => {
 const safeSec = Math.max(0, sec);
 const m = Math.floor(safeSec / 60);
 const s = Math.floor(safeSec % 60);
-return ${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')};
+return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
 };
 // Отрисовка кадра на холсте (поддерживает и живое , и фото)
 useEffect(() => {
