@@ -357,12 +357,15 @@ onDoubleClick={() => onAddToTimeline(item)}
                 </div>
 
 );
-})}
-
-) : filteredItems.length === 0 ? (
-
-Нет файлов в папке.
-) : (
+            })}
+          </div>
+        ) : filteredItems.length === 0 ? (
+          <div className="h-full flex flex-col items-center justify-center text-slate-400 text-center p-3">
+            <FolderOpen className="w-8 h-8 mb-1.5 text-slate-300" />
+            <p className="text-[10.5px]">Нет файлов в папке.</p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-2 gap-1.5">
 
 {filteredItems.map(item => {
 const isSelected = selectedId === item.id;
