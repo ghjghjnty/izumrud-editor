@@ -330,24 +330,28 @@ onDoubleClick={() => onAddToTimeline(item)}
                       ? 'bg-[#d8eafc] border-[#3399ff] ring-1 ring-[#3399ff]'
                       : 'bg-[#fafbfe] hover:bg-[#eef4fc] border-[#d8dee8]')
                   }
-
-
-
-
-{item.name}
-
-
-{isVoice ? 'Голосовой файл' : 'Аудиофайл'} • {item.durationSec}s
-
-
-
-
-{item.usedOnTimeline && (
-
-В проекте
-
-)}
-
+                >
+                  <div className="flex items-center gap-2 min-w-0">
+                    <div className={'w-5 h-5 rounded flex items-center justify-center shrink-0 ' + (isVoice ? 'bg-amber-100 text-amber-700' : 'bg-emerald-100 text-emerald-700')}>
+                      {isVoice ? <Mic className="w-3 h-3" /> : <Music className="w-3 h-3" />}
+                    </div>
+                    <div className="flex flex-col min-w-0">
+                      <span className="font-medium text-slate-800 text-[10px] truncate leading-tight">
+                        {item.name}
+                      </span>
+                      <span className="text-[8.5px] text-slate-500 font-mono">
+                        {isVoice ? 'Голосовой файл' : 'Аудиофайл'} • {item.durationSec}s
+                      </span>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-1 shrink-0 ml-1">
+                    {item.usedOnTimeline && (
+                      <span className="text-[8px] bg-emerald-600 text-white px-1 py-0.5 rounded font-medium">
+                        В проекте
+                      </span>
+                    )}
+                  </div>
+                </div>
 
 );
 })}
