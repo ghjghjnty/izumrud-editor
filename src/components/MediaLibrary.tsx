@@ -292,11 +292,12 @@ onApplyTransitionToAll(sel);
 }}
 className="mt-2 w-full py-1 bg-[#edf2f8] hover:bg-indigo-600 hover:text-white border border-[#c5d0de] rounded text-[10px] font-medium text-slate-700 transition-colors cursor-pointer"
 >
-Применить выделенный ко всем клипам
+                Применить выделенный ко всем клипам
+              </button>
+            )}
+          </div>
+        ) : activeTab === 'effects' ? (
 
-)
-
-) : activeTab === 'effects' ? (
 
 
 Эффекты
