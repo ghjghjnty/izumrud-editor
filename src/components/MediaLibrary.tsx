@@ -391,7 +391,7 @@ onDoubleClick={() => onAddToTimeline(item)}
                       <div className="absolute bottom-0.5 right-0.5 bg-emerald-600 text-white rounded-full p-0.5 shadow-sm" title="На таймлайне">
                         <Check className="w-2.5 h-2.5 stroke-[3]" />
                       </div>
-                    )`}
+                    )}
                   </div>
 
                   <div className="mt-0.5 flex flex-col min-w-0">
