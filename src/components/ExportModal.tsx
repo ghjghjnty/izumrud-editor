@@ -689,5 +689,4 @@ setCurrentRenderTimeSec(0);
 
 
 
-);
-};
+
