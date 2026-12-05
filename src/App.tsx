@@ -773,7 +773,8 @@ export default function App() {
           {/* Верхняя половина: Слева Библиотека (Вкладки), Справа Плеер */}
           <div className="h-[52%] min-h-[220px] flex border-b border-[#a6b0be]">
             {/* ТРЕБОВАНИЕ: Компактная ширина панели вкладок (260px), раздвигающая плеер влево */}
-            <div className="w-[260px] min-w-[230px] max-w-[290px] h-full flex flex-col shrink-0">
+             <div className="w-[300px] min-w-[280px] max-w-[330px] h-full flex flex-col shrink-0">
+
               <MediaLibrary
                 items={libraryItems}
                 selectedId={selectedLibraryId}
