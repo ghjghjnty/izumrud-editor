@@ -320,7 +320,8 @@ onDoubleClick={() => onAddToTimeline(item)}
 className={flex items-center justify-between px-2 py-1.5 rounded border transition-all cursor-grab active:cursor-grabbing select-none ${ isSelected ? 'bg-[#d8eafc] border-[#3399ff] ring-1 ring-[#3399ff]' : 'bg-[#fafbfe] hover:bg-[#eef4fc] border-[#d8dee8]' }}
 >
 
-<div className={w-5 h-5 rounded flex items-center justify-center shrink-0 ${ isVoice ? 'bg-amber-100 text-amber-700' : 'bg-emerald-100 text-emerald-700' }}>
+ <div className={'w-5 h-5 rounded flex items-center justify-center shrink-0 ' + (isVoice ? 'bg-amber-100 text-amber-700' : 'bg-emerald-100 text-emerald-700')}>
+
 {isVoice ?  : }
 
 
