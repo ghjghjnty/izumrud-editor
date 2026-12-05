@@ -935,30 +935,50 @@ onClick={() => setSplitMode(prev => prev === 'horizontal' ? 'none' : 'horizontal
 className={`flex items-center gap-1 px-1.5 py-0.5 rounded text-[9.5px] cursor-pointer transition-colors ${ splitMode === 'horizontal' ? 'bg-indigo-600 text-white font-bold shadow-xs' : 'bg-slate-800 hover:bg-slate-700 text-slate-300' }`}
 >
 
-Горизонтально
-{splitMode !== 'none' && (
-<button onClick={() => setSplitMode('none')} className="p-1 hover:bg-slate-700 rounded text-slate-400 hover:text-white cursor-pointer">
+            <Rows className="w-3 h-3 text-indigo-400" />
+            <span>Горизонтально</span>
+          </button>
 
+          {splitMode !== 'none' && (
+            <button onClick={() => setSplitMode('none')} className="p-1 hover:bg-slate-700 rounded text-slate-400 hover:text-white cursor-pointer">
+              <Monitor className="w-3 h-3" />
+            </button>
+          )}
+        </div>
 
-)}
-<input type="range" min={0} max={1} step={0.05} value={audioMix.musicVolume} onChange={(e) => onMusicVolumeChange(parseFloat(e.target.value))} className="w-12 h-1 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-emerald-500" />
-<input type="range" min={0} max={1} step={0.05} value={audioMix.voiceVolume} onChange={(e) => onVoiceVolumeChange(parseFloat(e.target.value))} className="w-12 h-1 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-amber-500" />
+        <div className="flex items-center gap-2.5 px-2 border-r border-slate-700/60">
+          <div className="flex items-center gap-1">
+            <Music className="w-3 h-3 text-emerald-400 shrink-0" />
+            <input type="range" min={0} max={1} step={0.05} value={audioMix.musicVolume} onChange={(e) => onMusicVolumeChange(parseFloat(e.target.value))} className="w-12 h-1 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-emerald-500" />
+          </div>
 
-{formatTimecode(currentTimeSec)}
-/
-{formatTimecode(totalDurationSec)}
-<button
-onClick={() => {
-if (canvasRef.current?.requestFullscreen) {
-canvasRef.current.requestFullscreen();
-}
-}}
-className="p-1 hover:bg-slate-700 rounded text-slate-400 hover:text-white cursor-pointer"
-title="Во весь экран"
->
+          <div className="flex items-center gap-1">
+            <Mic className="w-3 h-3 text-amber-400 shrink-0" />
+            <input type="range" min={0} max={1} step={0.05} value={audioMix.voiceVolume} onChange={(e) => onVoiceVolumeChange(parseFloat(e.target.value))} className="w-12 h-1 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-amber-500" />
+          </div>
+        </div>
 
+        <div className="flex items-center gap-1.5">
+          <div className="font-mono text-[11px] font-semibold text-slate-200 bg-black/50 px-1.5 py-0.5 rounded border border-slate-700/50">
+            <span className="text-emerald-400">{formatTimecode(currentTimeSec)}</span>
+            <span className="text-slate-500 mx-1">/</span>
+            <span className="text-slate-400">{formatTimecode(totalDurationSec)}</span>
+          </div>
 
+          <button
+            onClick={() => {
+              if (canvasRef.current?.requestFullscreen) {
+                canvasRef.current.requestFullscreen();
+              }
+            }}
+            className="p-1 hover:bg-slate-700 rounded text-slate-400 hover:text-white cursor-pointer"
+            title="Во весь экран"
+          >
+            <Maximize2 className="w-3 h-3" />
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
 
-
-
-);
