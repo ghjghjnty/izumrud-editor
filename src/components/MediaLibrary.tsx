@@ -149,20 +149,21 @@ export const MediaLibrary: React.FC<MediaLibraryProps> = ({
   return (
     <div className="flex flex-col h-full bg-[#f8f9fc] border-r border-[#bdc3cd] select-none text-[11px] font-sans overflow-hidden">
       <div className="grid grid-cols-4 border-b border-[#a9b2be] bg-[#e1e6ee] pt-1 px-0.5 gap-0.5 w-full overflow-hidden">
-        {tabs.map(tab => (
+               {tabs.map(tab => (
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id)}
-            className={`py-1 px-0.5 rounded-t text-[9px] font-medium cursor-pointer transition-all border-t border-l border-r truncate text-center ${
-              activeTab === tab.id
+            className={
+              'py-1 px-0.5 rounded-t text-[9px] font-medium cursor-pointer transition-all border-t border-l border-r truncate text-center ' +
+              (activeTab === tab.id
                 ? 'bg-white text-slate-900 border-[#a9b2be] -mb-[1px] pb-1.5 font-bold shadow-xs'
-                : 'bg-[#d8e0ea] hover:bg-[#ebf0f7] text-slate-700 border-transparent'
-            }`}
+                : 'bg-[#d8e0ea] hover:bg-[#ebf0f7] text-slate-700 border-transparent')
+            }
           >
             {tab.label}
           </button>
         ))}
-      </div>
+
 
       <div className="flex items-center gap-1 p-1 bg-gradient-to-b from-[#f3f5f8] to-[#e4e8ef] border-b border-[#c8cfd8]">
         <button
