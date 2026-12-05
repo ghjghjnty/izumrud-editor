@@ -1,0 +1,8 @@
+{
+  "name": "Ghjghjnty-видеоредактор 1.0 ",
+  "description": "Легковесный аналог видеоредактора Bolide Movie Creator на C# WinForms (.NET) с таймлайном, склейкой фото под аудио, оверлеями и экспортом через Windows.Media.Editing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
