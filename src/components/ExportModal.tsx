@@ -523,117 +523,168 @@ onExportStateChange?.(false);
 setProgress(0);
 setCurrentRenderTimeSec(0);
 };
-return (
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 select-none">
+      <div className="bg-[#1f242d] border border-slate-700 w-full max-w-lg rounded-xl shadow-2xl p-5 text-slate-200">
+        
+        <div className="flex items-center justify-between pb-3 border-b border-slate-700">
+          <div className="flex items-center gap-2">
+            <div className="w-8 h-8 rounded-lg bg-rose-500/20 text-rose-400 flex items-center justify-center">
+              <Film className="w-4 h-4" />
+            </div>
+            <div>
+              <h3 className="font-bold text-white text-sm">Экспорт готового видео</h3>
+              <p className="text-[11px] text-slate-400">Сохранение в AVI 800x480 или MP4 HD со звуком</p>
+            </div>
+          </div>
+          <button 
+            onClick={isExporting ? handleCancelExport : onClose} 
+            className="p-1 hover:bg-slate-800 rounded text-slate-400 hover:text-white cursor-pointer"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
 
-Экспорт готового видео
-Сохранение в AVI 800×480 или MP4 HD со звуком
-<button
-onClick={isExporting ? handleCancelExport : onClose}
-className="p-1 hover:bg-slate-800 rounded text-slate-400 hover:text-white cursor-pointer transition-colors"
->
+        <div className="py-4 space-y-3.5 text-xs">
+          <div className="relative rounded-lg overflow-hidden border border-slate-700 bg-black aspect-video flex items-center justify-center">
+            <canvas ref={previewCanvasRef} width={320} height={180} className="w-full h-full object-contain" />
+            {!isExporting && !downloadUrl && (
+              <div className="absolute inset-0 flex flex-col items-center justify-center bg-slate-950/70 text-slate-300 gap-1.5 p-4 text-center">
+                <Eye className="w-6 h-6 text-slate-400 opacity-80" />
+                <span className="text-[11px] font-medium">Экран мониторинга компиляции</span>
+                <span className="text-[9.5px] text-slate-400">Нажмите «Начать экспорт» для записи ролика</span>
+              </div>
+            )}
+            {isExporting && (
+              <div className="absolute top-2 left-2 flex items-center gap-2 bg-black/75 px-2 py-0.5 rounded border border-rose-500/40 text-[10px] text-rose-300 font-mono">
+                <div className="w-2 h-2 rounded-full bg-rose-500 animate-pulse" />
+                <span>REC • {currentRenderTimeSec.toFixed(1)}s / {exportDurationSec.toFixed(1)}s</span>
+              </div>
+            )}
+          </div>
 
+          <div className="bg-slate-800/80 p-3.5 rounded-lg border border-slate-700/80 space-y-2.5">
+            <div className="flex justify-between items-center text-[11px]">
+              <span className="text-slate-400">Длительность записи:</span>
+              <span className="font-mono text-amber-300 font-bold bg-slate-900/60 px-2 py-0.5 rounded border border-slate-700">
+                {exportDurationSec.toFixed(1)} сек
+              </span>
+            </div>
 
-{!isExporting && !downloadUrl && (
+            <div className="flex justify-between items-center text-[11px]">
+              <span className="text-slate-400">Выбранный формат:</span>
+              <span className="font-mono text-emerald-400 font-medium">{currentMeta.label}</span>
+            </div>
 
+            <div className="pt-1.5 border-t border-slate-700/60 flex flex-col gap-1.5">
+              <span className="text-slate-400 text-[10.5px]">Выберите формат и разрешение:</span>
+              <div className="grid grid-cols-2 gap-2">
+                {[
+                  { id: '800x480-avi' as const, label: '800х480 .AVI (Стандарт)' },
+                  { id: '1920x1080' as const, label: '1920х1080 16:9 (Full HD)' },
+                  { id: '1280x720' as const, label: '1280х720 16:9 (HD)' },
+                  { id: '1080x720' as const, label: '1080х720 3:2' },
+                  { id: '720x1280' as const, label: '720х1280 9:16' }
+                ].map(opt => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    disabled={isExporting}
+                    onClick={() => setSelectedResOption(opt.id)}
+                    className={
+                      'px-2 py-1.5 rounded text-[11px] font-medium cursor-pointer text-center border ' +
+                      (selectedResOption === opt.id
+                        ? 'bg-rose-600 text-white border-rose-500 font-bold'
+                        : 'bg-slate-700/70 hover:bg-slate-700 text-slate-300 border-slate-600')
+                    }
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
 
-Экран мониторинга компиляции
-Нажмите «Начать экспорт» для записи ролика
+          {isExporting && (
+            <div className="space-y-1.5">
+              <div className="flex justify-between text-[11px] text-slate-300">
+                <span>Рендеринг видео: {currentRenderTimeSec.toFixed(1)}s / {exportDurationSec.toFixed(1)}s</span>
+                <span className="font-mono text-amber-400 font-bold">{progress}%</span>
+              </div>
+              <div className="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden border border-slate-700">
+                <div style={{ width: progress + '%' }} className="h-full bg-emerald-500" />
+              </div>
+            </div>
+          )}
 
-)}
-{isExporting && (
+          {errorMsg && (
+            <div className="p-2.5 bg-rose-950/50 border border-rose-800/80 rounded-lg text-rose-300 flex items-center gap-2 text-xs">
+              <AlertCircle className="w-4 h-4 shrink-0" />
+              <span>{errorMsg}</span>
+            </div>
+          )}
 
+          {downloadUrl && (
+            <div className="p-3 bg-emerald-950/70 border border-emerald-600/80 rounded-lg flex items-center justify-between">
+              <div className="flex items-center gap-2 text-emerald-300">
+                <CheckCircle className="w-4 h-4 text-emerald-400" />
+                <div>
+                  <div className="font-semibold text-xs">Видео скомпилировано</div>
+                  <div className="text-[10px] text-emerald-400/80">Формат .{downloadExt.toUpperCase()} • {currentMeta.w}x{currentMeta.h}</div>
+                </div>
+              </div>
 
-REC • {currentRenderTimeSec.toFixed(1)}s / {exportDurationSec.toFixed(1)}s
+              <button
+                type="button"
+                onClick={handleDownloadAndReturn}
+                className="flex items-center gap-1.5 px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded text-xs font-semibold cursor-pointer"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>Скачать файл</span>
+              </button>
+            </div>
+          )}
+        </div>
 
-)}
-Длительность записи:
+        <div className="flex justify-between items-center pt-3 border-t border-slate-700">
+          <button
+            type="button"
+            onClick={() => setPreviewMuted(prev => !prev)}
+            className="text-[10px] text-slate-400 hover:text-slate-200 flex items-center gap-1 cursor-pointer"
+          >
+            {previewMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5 text-emerald-400" />}
+            <span>{previewMuted ? 'Звук предпросмотра выкл' : 'Звук предпросмотра вкл'}</span>
+          </button>
 
-{exportDurationSec.toFixed(1)} сек
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={isExporting ? handleCancelExport : onClose}
+              className="px-3.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded text-xs cursor-pointer"
+            >
+              {isExporting ? 'Отмена' : 'Закрыть'}
+            </button>
 
-Выбранный формат:
-{currentMeta.label}
-Выберите формат и разрешение:
-
-{[
-{ id: '800x480-avi' as const, label: '800х480 .AVI (Стандарт)' },
-{ id: '1920x1080' as const, label: '1920х1080 16:9 (Full HD)' },
-{ id: '1280x720' as const, label: '1280х720 16:9 (HD)' },
-{ id: '1080x720' as const, label: '1080х720 3:2' },
-{ id: '720x1280' as const, label: '720х1280 9:16' }
-].map(opt => (
-<button
-key={opt.id}
-type="button"
-disabled={isExporting}
-onClick={() => setSelectedResOption(opt.id)}
-className={
-'px-2 py-1.5 rounded text-[11px] font-medium transition-all cursor-pointer text-center border ' +
-(selectedResOption === opt.id
-? 'bg-rose-600 text-white border-rose-500 shadow-md font-bold'
-: 'bg-slate-700/70 hover:bg-slate-700 text-slate-300 border-slate-600')
-}
->
-{opt.label}
-
-))}
-
-
-{isExporting && (
-
-
-Рендеринг видео: {currentRenderTimeSec.toFixed(1)}s / {exportDurationSec.toFixed(1)}s
-{progress}%
-
-
-<div style={{ width: progress + '%' }} className="h-full bg-gradient-to-r from-amber-500 via-rose-500 to-emerald-500 transition-all duration-150" />
-
-
-)}
-{errorMsg && (
-
-
-{errorMsg}
-
-)}
-{downloadUrl && (
-
-
-
-
-Видео скомпилировано
-Формат .{downloadExt.toUpperCase()} • {currentMeta.w}×{currentMeta.h}
-
-Скачать файл
-
-
-)}
-<button
-type="button"
-onClick={() => setPreviewMuted(prev => !prev)}
-className="text-[10px] text-slate-400 hover:text-slate-200 flex items-center gap-1 cursor-pointer transition-colors"
->
-{previewMuted ?  : }
-{previewMuted ? 'Звук предпросмотра выкл' : 'Звук предпросмотра вкл'}
-<button
-type="button"
-onClick={isExporting ? handleCancelExport : onClose}
-className="px-3.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded text-xs cursor-pointer transition-colors"
->
-{isExporting ? 'Отмена' : 'Закрыть'}
-{!downloadUrl && (
-<button
-type="button"
-onClick={handleStartExport}
-disabled={isExporting}
-className={
-'flex items-center gap-1.5 px-4 py-1.5 rounded text-xs font-semibold text-white transition-all cursor-pointer ' +
-(isExporting ? 'bg-slate-700 text-slate-400 cursor-not-allowed' : 'bg-rose-600 hover:bg-rose-500 shadow-md active:bg-rose-700')
-}
->
-
-{isExporting ? 'Идет рендеринг...' : 'Начать экспорт'}
-
-)}
+            {!downloadUrl && (
+              <button
+                type="button"
+                onClick={handleStartExport}
+                disabled={isExporting}
+                className={
+                  'flex items-center gap-1.5 px-4 py-1.5 rounded text-xs font-semibold text-white cursor-pointer ' +
+                  (isExporting ? 'bg-slate-700 text-slate-400 cursor-not-allowed' : 'bg-rose-600 hover:bg-rose-500')
+                }
+              >
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>{isExporting ? 'Идет рендеринг...' : 'Начать экспорт'}</span>
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
 
 
 
