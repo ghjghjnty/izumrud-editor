@@ -421,7 +421,7 @@ onDoubleClick={() => onAddToTimeline(item)}
                       {item.durationSec.toFixed(1)}s
                     </span>
                   </div>
-                </div>
+                
               );
             })}
           </div>
