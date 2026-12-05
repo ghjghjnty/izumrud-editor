@@ -146,7 +146,6 @@ export const ExportModal: React.FC<ExportModalProps> = ({
     const stopCallbacks: (() => void)[] = [];
 
     try {
-      // 1. Предзагрузка всех картинок и видеофайлов
       const loadedImages: { [url: string]: HTMLImageElement } = {};
       const mediaPromises = clips.map((clip) => {
         if (clip.type === 'video' && clip.url) {
@@ -190,7 +189,6 @@ export const ExportModal: React.FC<ExportModalProps> = ({
 
       if (abortExportRef.current) return;
 
-      // 2. Инициализация аудиоконтекста
       const AudioCtxClass = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
       const exportAudioCtx = new AudioCtxClass();
       if (exportAudioCtx.state === 'suspended') {
@@ -234,7 +232,6 @@ export const ExportModal: React.FC<ExportModalProps> = ({
         } catch {}
       }
 
-      // Также захватываем звук из самих видеоклипов, если он есть
       Object.entries(loadedVideos).forEach(([clipId, vidEl]) => {
         const vClip = clips.find(c => c.id === clipId);
         if (!vClip) return;
@@ -272,7 +269,6 @@ export const ExportModal: React.FC<ExportModalProps> = ({
         });
       }
 
-      // 3. Захват потока видео
       const canvasStream = exportCanvas.captureStream(30);
       const videoTrack = canvasStream.getVideoTracks()[0];
       const audioTrack = audioDest.stream.getAudioTracks()[0];
@@ -281,9 +277,10 @@ export const ExportModal: React.FC<ExportModalProps> = ({
       if (videoTrack) combinedTracks.push(videoTrack);
       if (audioTrack) combinedTracks.push(audioTrack);
 
-const combinedStream = new MediaStream(combinedTracks);
-const preferredMimes = [
-'video/mp4;codecs=avc1,mp4a.40.2',
+      const combinedStream = new MediaStream(combinedTracks);
+
+      const preferredMimes = [
+        'video/mp4;codecs=avc1,mp4a.40.2',
 'video/mp4;codecs=avc1',
 'video/mp4',
 'video/webm;codecs=vp9,opus',
@@ -328,7 +325,6 @@ onExportStateChange?.(false);
 }
 };
 recorder.start(250);
-// 4. Отрисовка кадров в реальном времени
 const startTime = performance.now();
 const durationMs = exportDurationSec * 1000;
 const visualTracks = (tracks && tracks.length > 0 ? tracks : [
@@ -350,7 +346,6 @@ setCurrentRenderTimeSec(Math.min(exportDurationSec, timeSec));
 setProgress(Math.min(99, Math.round((timeSec / exportDurationSec) * 100)));
 ctx.fillStyle = '#05070a';
 ctx.fillRect(0, 0, w, h);
-// Фон
 if (backdropClip) {
 const bgUrl = backdropClip.thumbnailUrl || backdropClip.url;
 const bgImg = bgUrl ? loadedImages[bgUrl] : null;
@@ -370,7 +365,6 @@ drawX = (w - drawW) / 2;
 ctx.drawImage(bgImg, drawX, drawY, drawW, drawH);
 }
 }
-// Визуальные дорожки (видео и фото)
 visualTracks.forEach((track) => {
 const activeClip = clips.find(c =>
 (c.trackId ? c.trackId === track.id : c.trackType === track.type) &&
@@ -442,7 +436,6 @@ ctx.globalAlpha = alpha;
 ctx.drawImage(source, drawX, drawY, drawW, drawH);
 ctx.restore();
 });
-// Оверлеи
 const activeOverlays = clips.filter(c =>
 c.trackType === 'overlay' &&
 (c.overlayConfig?.mode === 'full-length' || (timeSec >= c.startTimeSec && timeSec < (c.startTimeSec + c.durationSec)))
@@ -457,7 +450,6 @@ ctx.globalAlpha = conf.opacity ?? 0.95;
 ctx.drawImage(oImg, (conf.xPercent / 100) * w, (conf.yPercent / 100) * h, (conf.widthPercent / 100) * w, (conf.heightPercent / 100) * h);
 ctx.restore();
 });
-// Текст
 const activeTextClips = clips.filter(c =>
 c.type === 'text' && c.textConfig &&
 timeSec >= c.startTimeSec && timeSec < (c.startTimeSec + c.durationSec)
@@ -467,7 +459,7 @@ const cfg = tClip.textConfig!;
 const scaleFactor = w / 640;
 const fontSize = Math.max(12, Math.round((cfg.fontSize || 36) * scaleFactor));
 ctx.save();
-ctx.font = ${cfg.isItalic ? 'italic ' : ''}${cfg.isBold ? 'bold ' : ''}${fontSize}px ${cfg.fontFamily || 'Segoe UI'};
+ctx.font = (cfg.isItalic ? 'italic ' : '') + (cfg.isBold ? 'bold ' : '') + fontSize + 'px ' + (cfg.fontFamily || 'Segoe UI');
 ctx.textBaseline = 'middle';
 const tx = (w * (cfg.xPercent / 100));
 const ty = (h * (cfg.yPercent / 100));
@@ -515,8 +507,8 @@ const handleDownloadAndReturn = () => {
 if (!downloadUrl) return;
 const a = document.createElement('a');
 a.href = downloadUrl;
-const filePrefix = selectedResOption === '800x480-avi' ? 'izumrud_800x480' : video_export_${selectedResOption};
-a.download = ${filePrefix}.${downloadExt};
+const filePrefix = selectedResOption === '800x480-avi' ? 'izumrud_800x480' : ('video_export_' + selectedResOption);
+a.download = filePrefix + '.' + downloadExt;
 document.body.appendChild(a);
 a.click();
 document.body.removeChild(a);
@@ -574,7 +566,12 @@ key={opt.id}
 type="button"
 disabled={isExporting}
 onClick={() => setSelectedResOption(opt.id)}
-className={px-2 py-1.5 rounded text-[11px] font-medium transition-all cursor-pointer text-center border ${ selectedResOption === opt.id ? 'bg-rose-600 text-white border-rose-500 shadow-md font-bold' : 'bg-slate-700/70 hover:bg-slate-700 text-slate-300 border-slate-600' }}
+className={
+'px-2 py-1.5 rounded text-[11px] font-medium transition-all cursor-pointer text-center border ' +
+(selectedResOption === opt.id
+? 'bg-rose-600 text-white border-rose-500 shadow-md font-bold'
+: 'bg-slate-700/70 hover:bg-slate-700 text-slate-300 border-slate-600')
+}
 >
 {opt.label}
 
@@ -588,7 +585,7 @@ className={px-2 py-1.5 rounded text-[11px] font-medium transition-all cursor-poi
 {progress}%
 
 
-<div style={{ width: ${progress}% }} className="h-full bg-gradient-to-r from-amber-500 via-rose-500 to-emerald-500 transition-all duration-150" />
+<div style={{ width: progress + '%' }} className="h-full bg-gradient-to-r from-amber-500 via-rose-500 to-emerald-500 transition-all duration-150" />
 
 
 )}
@@ -628,7 +625,10 @@ className="px-3.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded 
 type="button"
 onClick={handleStartExport}
 disabled={isExporting}
-className={flex items-center gap-1.5 px-4 py-1.5 rounded text-xs font-semibold text-white transition-all cursor-pointer ${ isExporting ? 'bg-slate-700 text-slate-400 cursor-not-allowed' : 'bg-rose-600 hover:bg-rose-500 shadow-md active:bg-rose-700' }}
+className={
+'flex items-center gap-1.5 px-4 py-1.5 rounded text-xs font-semibold text-white transition-all cursor-pointer ' +
+(isExporting ? 'bg-slate-700 text-slate-400 cursor-not-allowed' : 'bg-rose-600 hover:bg-rose-500 shadow-md active:bg-rose-700')
+}
 >
 
 {isExporting ? 'Идет рендеринг...' : 'Начать экспорт'}
