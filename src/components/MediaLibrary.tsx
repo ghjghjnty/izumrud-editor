@@ -363,35 +363,56 @@ e.dataTransfer.setData('application/x-media-subtype', item.subType);
 }}
 onClick={() => onSelectItem(item.id)}
 onDoubleClick={() => onAddToTimeline(item)}
-className={group relative flex flex-col p-1 rounded border transition-all cursor-grab active:cursor-grabbing ${ isSelected ? 'bg-[#d8eafc] border-[#3399ff] ring-1 ring-[#3399ff]' : 'bg-[#fafbfe] hover:bg-[#eef4fc] border-[#d8dee8]' }}
->
+                  className={
+                    'group relative flex flex-col p-1 rounded border transition-all cursor-grab active:cursor-grabbing ' +
+                    (isSelected
+                      ? 'bg-[#d8eafc] border-[#3399ff] ring-1 ring-[#3399ff]'
+                      : 'bg-[#fafbfe] hover:bg-[#eef4fc] border-[#d8dee8]')
+                  }
+                >
+                  <div className="w-full h-13 bg-slate-900 rounded-xs overflow-hidden flex items-center justify-center relative shadow-inner">
+                    {item.thumbnailUrl ? (
+                      <img
+                        src={item.thumbnailUrl}
+                        alt={item.name}
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <Video className="w-5 h-5 text-slate-400" />
+                    )}
 
-{item.thumbnailUrl ? (
+                    <div className="absolute top-0.5 left-0.5 bg-black/60 text-white p-0.5 rounded text-[8px] flex items-center">
+                      {item.type === 'image' && <ImageIcon className="w-2 h-2 text-amber-400" />}
+                      {item.type === 'overlay' && <Layers className="w-2 h-2 text-purple-400" />}
+                      {item.type === 'video' && <Video className="w-2 h-2 text-sky-400" />}
+                    </div>
 
-) : (
-)}
-{item.type === 'image' && }
-{item.type === 'overlay' && }
-{item.type === 'video' && }
-{item.usedOnTimeline && (
+                    {item.usedOnTimeline && (
+                      <div className="absolute bottom-0.5 right-0.5 bg-emerald-600 text-white rounded-full p-0.5 shadow-sm" title="На таймлайне">
+                        <Check className="w-2.5 h-2.5 stroke-[3]" />
+                      </div>
+                    )}
+                  </div>
 
+                  <div className="mt-0.5 flex flex-col min-w-0">
+                    <span className="font-medium text-slate-800 truncate text-[9.5px]" title={item.name}>
+                      {item.name}
+                    </span>
+                    <span className="text-[8.5px] text-slate-500 font-mono">
+                      {item.durationSec.toFixed(1)}s
+                    </span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </div>
 
-
-)}
-{item.name}
-
-
-{item.durationSec.toFixed(1)}s
-
-
-
-);
-})}
-
-)}
-Всего: {filteredItems.length}
-Перетащите ↷
-
-
-);
+      <div className="px-1.5 py-1 bg-[#edf1f7] border-t border-[#ccd3dd] text-[9.5px] text-slate-600 flex justify-between">
+        <span>Всего: {filteredItems.length}</span>
+        <span className="text-indigo-600 font-medium">Перетащите ↷</span>
+      </div>
+    </div>
+  );
 };
