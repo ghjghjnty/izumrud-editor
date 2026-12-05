@@ -178,11 +178,13 @@ export const MediaLibrary: React.FC<MediaLibraryProps> = ({
         <button
           disabled={!selectedItem}
           onClick={() => selectedId && onRemoveItem(selectedId)}
-          className={`flex items-center gap-1 px-1.5 py-0.5 border rounded text-[10px] shadow-xs ${
-            selectedItem
-              ? 'bg-white hover:bg-rose-50 border-[#b0b8c4] text-rose-700 cursor-pointer'
-              : 'bg-slate-100 border-slate-200 text-slate-400 cursor-not-allowed'
-          }`}
+                 className={
+         'flex items-center gap-1 px-1.5 py-0.5 border rounded text-[10px] shadow-xs ' +
+         (selectedItem
+           ? 'bg-white hover:bg-rose-50 border-[#b0b8c4] text-rose-700 cursor-pointer'
+           : 'bg-slate-100 border-slate-200 text-slate-400 cursor-not-allowed')
+       }
+
           title="Удалить"
         >
           <X className="w-3 h-3 text-rose-600" />
