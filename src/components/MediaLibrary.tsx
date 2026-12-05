@@ -163,6 +163,7 @@ export const MediaLibrary: React.FC<MediaLibraryProps> = ({
             {tab.label}
           </button>
         ))}
+   </div>
 
 
       <div className="flex items-center gap-1 p-1 bg-gradient-to-b from-[#f3f5f8] to-[#e4e8ef] border-b border-[#c8cfd8]">
@@ -431,7 +432,7 @@ onDoubleClick={() => onAddToTimeline(item)}
       <div className="px-1.5 py-1 bg-[#edf1f7] border-t border-[#ccd3dd] text-[9.5px] text-slate-600 flex justify-between">
         <span>Всего: {filteredItems.length}</span>
         <span className="text-indigo-600 font-medium">Перетащите ↷</span>
-      </div>
+      
     </div>
   </div>
   );
