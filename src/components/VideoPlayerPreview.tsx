@@ -495,7 +495,7 @@ ctx.fillText(line, textX, lineY);
 } else {
 const scaleFactor = width / 640;
 const fontSize = Math.max(12, Math.round((cfg.fontSize || 36) * scaleFactor));
-ctx.font = ${cfg.isItalic ? 'italic ' : ''}${cfg.isBold ? 'bold ' : ''}${fontSize}px ${cfg.fontFamily || 'Segoe UI'};
+ctx.font = `${cfg.isItalic ? 'italic ' : ''}${cfg.isBold ? 'bold ' : ''}${fontSize}px ${cfg.fontFamily || 'Segoe UI'}`;
 ctx.textBaseline = 'middle';
 const displayText = cfg.text !== undefined && cfg.text !== null ? cfg.text : 'Enter text\nhere';
 const bounds = getTextBounds(tClip);
